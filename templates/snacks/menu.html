@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-center mb-4">Our Fresh Menu</h2>
+
+<div class="row">
+    {% for snack in snacks %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            {% if snack.image %}
+                <img src="{{ snack.image.url }}" class="card-img-top" alt="{{ snack.name }}">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ snack.name }}</h5>
+                <p class="text-muted small mb-2">{{ snack.category.name }}</p>
+                <p class="card-text">{{ snack.description }}</p>
+                
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="badge bg-success fs-5">₹{{ snack.price }}</span>
+                    
+                    {% if snack.is_available %}
+                        <a href="{% url 'place_order' snack.pk %}" class="btn btn-sm btn-primary fw-bold shadow-sm">
+                            Order Now
+                        </a>
+                    {% else %}
+                        <span class="badge bg-danger">Sold Out</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center text-muted">No snacks available today. Check back soon!</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

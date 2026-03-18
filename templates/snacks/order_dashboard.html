@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Kitchen Control Panel</h2>
+    <a href="{% url 'live_status' %}" target="_blank" class="btn btn-outline-info">View Public Screen</a>
+</div>
+
+<div class="row">
+    {% for order in orders %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm {% if order.status == 'Ready' %}border-success{% else %}border-warning{% endif %}">
+            <div class="card-body text-center">
+                <h1 class="display-4 fw-bold">#{{ order.token_number }}</h1>
+                <p class="fs-5">{{ order.order_details }}</p>
+                
+                <hr>
+                
+                {% if order.status == 'Pending' %}
+                    <span class="badge bg-warning text-dark mb-2">Currently Cooking</span><br>
+                    <a href="{% url 'update_order_status' order.pk 'Ready' %}" class="btn btn-success w-100 fw-bold">Mark as Ready</a>
+                
+                {% elif order.status == 'Ready' %}
+                    <span class="badge bg-success mb-2">Waiting for Customer</span><br>
+                    <a href="{% url 'update_order_status' order.pk 'Completed' %}" class="btn btn-dark w-100 fw-bold">Mark as Handed Over</a>
+                {% endif %}
+                
+            </div>
+            <div class="card-footer text-muted text-center small">
+                Ordered at: {{ order.created_at|time:"h:i A" }}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center mt-5">
+        <h4 class="text-muted">No active orders right now.</h4>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

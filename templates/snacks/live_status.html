@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center text-uppercase fw-bold mb-5" style="color: #ff6b6b;">Live Order Status</h1>
+
+    <div class="row">
+        <div class="col-md-6 border-end">
+            <h2 class="text-center bg-warning text-dark py-3 rounded shadow-sm">Preparing</h2>
+            <div class="d-flex flex-wrap justify-content-center mt-4">
+                {% for order in preparing %}
+                    <div class="card m-2 border-warning shadow-sm" style="width: 160px;">
+                        <div class="card-body text-center">
+                            <h1 class="display-3 fw-bold mb-0 text-dark">{{ order.token_number }}</h1>
+                            <small class="text-muted fw-bold">Please wait</small>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-muted mt-3">No orders pending.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="text-center bg-success text-white py-3 rounded shadow-sm">Ready to Collect</h2>
+            <div class="d-flex flex-wrap justify-content-center mt-4">
+                {% for order in ready %}
+                    <div class="card m-2 border-success shadow text-white bg-success" style="width: 160px;">
+                        <div class="card-body text-center">
+                            <h1 class="display-3 fw-bold mb-0 text-white">{{ order.token_number }}</h1>
+                            <small class="fw-bold">Collect now!</small>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-muted mt-3">No orders ready.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    setTimeout(function(){
+        window.location.reload(1);
+    }, 5000);
+</script>
+{% endblock %}
